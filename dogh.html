@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دوغ آبعلی | تجلی اصالت</title>
+    
+    <style>
+        /* 
+           ========================================
+           CSS - ALL IN ONE (High-End Design)
+           ========================================
+        */
+        :root {
+            --accent-color: #a8e063;
+            --glass: rgba(255, 255, 255, 0.1);
+            --text-color: #ffffff;
+            --bg-dark: #050a05;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-color);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* پس‌زمینه متحرک و پیشرفته (Liquid Gradient) */
+        .liquid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1a3c1a 0%, #050a05 100%);
+            z-index: -2;
+        }
+
+        .orb {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(168, 224, 99, 0.15) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(80px);
+            animation: float 20s infinite alternate;
+        }
+
+        @keyframes float {
+            0% { transform: translate(-10%, -10%); }
+            100% { transform: translate(20%, 20%); }
+        }
+
+        /* ناوبری فوق مدرن */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            padding: 15px 40px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent-color); }
+        
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { 
+            color: white; text-decoration: none; font-size: 0.9rem; 
+            transition: 0.3s; opacity: 0.7;
+        }
+        .nav-links a:hover { opacity: 1; color: var(--accent-color); }
+
+        /* Hero Section - طراحی سینمایی */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1.1;
+            background: linear-gradient(to bottom, #fff, #a8e063);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .hero p { font-size: 1.2rem; opacity: 0.6; margin-bottom: 40px; }
+
+        .cta-button {
+            padding: 15px 40px;
+            background: var(--accent-color);
+            color: var(--bg-dark);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.4s;
+            box-shadow: 0 10px 30px rgba(168, 224, 99, 0.3);
+        }
+
+        .cta-button:hover { transform: scale(1.1); box-shadow: 0 15px 40px rgba(168, 224, 99, 0.5); }
+
+        /* محصولات - کارت‌های شیشه‌ای خفن */
+        .products-section { padding: 100px 5%; }
+        .section-title { text-align: center; font-size: 3rem; margin-bottom: 60px; }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--accent-color);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .product-img-placeholder {
+            width: 100%;
+            height: 250px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .product-card h3 { margin-bottom: 10px; font-size: 1.5rem; }
+        .product-card p { color: var(--accent-color); font-weight: bold; margin-bottom: 20px; }
+
+        .buy-btn {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--accent-color);
+            background: transparent;
+            color: var(--accent-color);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover { background: var(--accent-color); color: var(--bg-dark); }
+
+        /* سبد خرید */
+        #cart-panel {
+            position: fixed;
+            right: -400px; top: 0; width: 380px; height: 100%;
+            background: rgba(5, 10, 5, 0.95);
+            backdrop-filter: blur(30px);
+            z-index: 2000;
+            transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+            padding: 40px;
+            border-left: 1px solid var(--glass);
+        }
+
+        #cart-panel.open { right: 0; }
+
+        .close-cart { cursor: pointer; font-size: 2rem; position: absolute; top: 20px; left: 20px; }
+
+        /* انیمیشن‌ها */
+        [data-aos] { opacity: 0; transform: translateY(30px); transition: 1s; }
+        .aos-animate { opacity: 1; transform: translateY(0); }
+
+    </style>
+</head>
+<body>
+
+    <div class="liquid-bg"></div>
+    <div class="orb"></div>
+
+    <nav>
+        <div class="logo">آبعلی</div>
+        <ul class="nav-links">
+            <li><a href="#home">خانه</a></li>
+            <li><a href="#products">محصولات</a></li>
+            <li><a href="#about">داستان ما</a></li>
+        </ul>
+        <div style="cursor: pointer;" onclick="toggleCart()">🛒 <span id="cart-count">0</span></div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1 data-aos>طعم اصالت،<br>در هر قطره.</h1>
+        <p data-aos>تجربه‌ای فراتر از یک نوشیدنی، میراثی از طبیعت.</p>
+        <a href="#products" class="cta-button" data-aos>کشف محصولات</a>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <h2 class="section-title" data-aos>مجموعه برگزیده</h2>
+        <div class<div class="products-grid" id="product-grid">
+            <!-- المنت‌ها توسط JS ساخته می‌شوند -->
+        </div>
+    </section>
+
+    <!-- Cart Panel -->
+    <div id="cart-panel">
+        <span class="close-cart" onclick="toggleCart()">&times;</span>
+        <h2 style="margin-bottom: 30px;">سبد خرید</h2>
+        <div id="cart-items"></div>
+        <hr style="margin: 20px 0; opacity: 0.1;">
+        <div style="display: flex; justify-content: space-between;">
+            <span>جمع کل:</span>
+            <span id="cart-total">0</span> تومان
+        </div>
+        <button class="cta-button" style="width: 100%; margin-top: 30px;">تکمیل خرید</button>
+    </div>
+
+    <script>
+        /* 
+           ========================================
+           JAVASCRIPT - ALL IN ONE (Logic & Animation)
+           ========================================
+        */
+
+        const products = [
+            { id: 1, name: "دوغ سنتی کلاسیک", price: 25000, img: "https://via.placeholder.com/300x250/1a3c1a/ffffff?text=Classic+Doogh" },
+            { id: 2, name: "دوغ گازدار ویژه", price: 32000, img: "https://via.placeholder.com/300x250/1a3c1a/ffffff?text=Sparkling+Doogh" },
+            { id: 3, name: "نسخه خانوادگی (۱ لیتر)", price: 55000, img: "https://via.placeholder.com/300x250/1a3c1a/ffffff?text=Family+Size" },
+            { id: 4, name: "دوغ گیاهی ارگانیک", price: 45000, img: "https://via.placeholder.com/300x250/1a3c1a/ffffff?text=Organic+Doogh" }
+        ];
+
+        let cart = [];
+
+        // رندر کردن محصولات
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = products.map(p => `
+                <div class="product-card" data-aos>
+                    <div class="product-img-placeholder">
+                        <img src="${p.img}" style="width:100%; height:100%; object-fit:cover; border-radius:20px;">
+                    </div>
+                    <h3>${p.name}</h3>
+                    <p>${p.price.toLocaleString()} تومان</p>
+                    <button class="buy-btn" onclick="addToCart(${p.id})">افزودن به سبد</button>
+                </div>
+            `).join('');
+            
+            // اجرای انیمیشن ورود برای کارت‌ها
+            setTimeout(applyAOS, 100);
+        }
+
+        // سبد خرید
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCart();
+            // افکت کوچک هنگام اضافه شدن
+            const btn = event.target;
+            btn.innerText = "✅ اضافه شد";
+            setTimeout(() => btn.innerText = "افزودن به سبد", 1000);
+        }
+
+        function updateCart() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            
+            container.innerHTML = cart.map(item => `
+                <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-size:0.9rem;">
+                    <span>${item.name}</span>
+                    <span>${item.price.toLocaleString()}</span>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            totalEl.innerText = total.toLocaleString();
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-panel').classList.toggle('open');
+        }
+
+        // انیمیشن‌های اسکرول ساده (جایگزین AOS برای تک‌فایلی بودن)
+        function applyAOS() {
+            const elements = document.querySelectorAll('[data-aos]');
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    el.classList.add('aos-animate');
+                }
+            });
+        }
+
+        // تعامل با ماوس (Parallax Orb)
+        document.addEventListener('mousemove', (e) => {
+            const orb = document.querySelector('.orb');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            orb.style.transform = `translate(${x * 50}px, ${y * 50}px)`;
+        });
+
+        window.addEventListener('scroll', applyAOS);
+        window.onload = renderProducts;
+
+    </script>
+</body>
+</html>
